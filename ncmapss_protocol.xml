@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<!--
+  ncmapss_protocol.xml
+
+  FlightGear "generic" I/O protocol definition. Streams the 8 shared
+  parameters (per PROCEDURE.docx's FlightGear/N-CMAPSS mapping table) as a
+  comma-separated line over UDP, once per output cycle.
+
+  INSTALL:
+    Copy this file into your FlightGear "Protocol" folder, e.g.:
+      Windows : C:\Program Files\FlightGear\data\Protocol\ncmapss_protocol.xml
+      macOS   : /Applications/FlightGear.app/Contents/Resources/data/Protocol/
+      Linux   : /usr/share/games/flightgear/Protocol/
+
+  LAUNCH FLIGHTGEAR WITH (command-line flag, dash dash generic equals):
+    generic=socket,out,10,127.0.0.1,5500,udp,ncmapss_protocol
+
+    (10 = updates per second; 127.0.0.1:5500 = where fg_udp_receiver.py
+    listens; adjust the IP if FlightGear and the Python script run on
+    different machines)
+
+  NOTE ON PROPERTY PATHS:
+    The exact property tree depends on your aircraft's Flight Dynamics Model
+    (FDM). The paths below match the mapping table in PROCEDURE.docx. If a
+    path doesn't exist for your aircraft, open FlightGear's built-in property
+    browser (View, Property browser) while the sim is running to find the
+    correct equivalent for your specific plane, then edit the node value
+    below to match.
+-->
+<PropertyList>
+  <generic>
+    <output>
+      <line_separator>newline</line_separator>
+      <var_separator>comma</var_separator>
+
+      <!-- alt: Altitude (ft) -> N-CMAPSS W column 0 -->
+      <chunk>
+        <name>altitude</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/instrumentation/altimeter/indicated-altitude-ft</node>
+      </chunk>
+
+      <!-- Mach: Mach Number -> N-CMAPSS W column 1 -->
+      <chunk>
+        <name>mach</name>
+        <type>double</type>
+        <format>%.5f</format>
+        <node>/instrumentation/airspeed-indicator/indicated-mach</node>
+      </chunk>
+
+      <!-- TRA: Throttle Resolver Angle, raw 0-1 here, x100 applied in Python
+           -> N-CMAPSS W column 2 -->
+      <chunk>
+        <name>throttle</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/controls/engines/engine[0]/throttle</node>
+      </chunk>
+
+      <!-- T2: Inlet Total Temperature -> N-CMAPSS W column 3 -->
+      <chunk>
+        <name>temp_inlet</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/environment/temperature-degc</node>
+      </chunk>
+
+      <!-- Wf: Fuel Flow Rate -> N-CMAPSS X_s column 0 -->
+      <chunk>
+        <name>fuel_flow</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/engines/engine[0]/fuel-flow_pph</node>
+      </chunk>
+
+      <!-- Nf / N1: Low-Pressure Spool Speed -> N-CMAPSS X_s column 1 -->
+      <chunk>
+        <name>n1</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/engines/engine[0]/n1</node>
+      </chunk>
+
+      <!-- Nc / N2: High-Pressure Spool Speed -> N-CMAPSS X_s column 2 -->
+      <chunk>
+        <name>n2</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/engines/engine[0]/n2</node>
+      </chunk>
+
+      <!-- T50: Exhaust Gas Temperature, raw degF here, converted to Kelvin
+           in Python -> N-CMAPSS X_s column 6 -->
+      <chunk>
+        <name>egt</name>
+        <type>double</type>
+        <format>%.4f</format>
+        <node>/engines/engine[0]/egt-degf</node>
+      </chunk>
+
+    </output>
+  </generic>
+</PropertyList>
