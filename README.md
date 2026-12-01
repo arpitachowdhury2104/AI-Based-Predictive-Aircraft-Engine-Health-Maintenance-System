@@ -32,8 +32,6 @@ throttle, ambient temperature, N1, N2, fuel flow, EGT.
 | XGBoost       | 28.6 |
 | LSTM          | 18.4 |
 
-<img width="563" height="375" alt="image" src="https://github.com/user-attachments/assets/0e07da81-faf8-4fa3-9b07-46b96cd44b88" />
-
 
 ## Dashboard
 <img width="752" height="423" alt="image" src="https://github.com/user-attachments/assets/95aa6b7a-f868-4bca-a27e-e3e7a1eb527f" />
