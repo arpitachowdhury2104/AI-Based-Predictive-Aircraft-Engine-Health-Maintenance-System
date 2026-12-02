@@ -37,11 +37,13 @@ throttle, ambient temperature, N1, N2, fuel flow, EGT.
 <img width="752" height="423" alt="image" src="https://github.com/user-attachments/assets/95aa6b7a-f868-4bca-a27e-e3e7a1eb527f" />
 
 ## How to Run
-(Install: `pip install -r requirements.txt`, then `streamlit run dashboard.py`)
+Install: `pip install -r requirements.txt`, then `streamlit run dashboard.py`
 
 ## Limitations
 Simulation only, not validated on a physical engine. FlightGear supplies
 only 8 parameters.
 
 ## Team
-(Names and roles. Mine: data preprocessing and results documentation.)
+- Arpita Chowdhury: data preprocessing, flightgear operation and results documentation.
+- Bhargavi Sarve: LSTM and autoencoder models
+- Anisha Choudhary: Flightgear integration and dashboard
